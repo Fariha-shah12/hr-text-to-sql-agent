@@ -1,0 +1,62 @@
+# Business meaning for the HR database. The agent reads this before it writes SQL.
+# Descriptions are always sent. Metrics are sent only when the question mentions them.
+notes:
+  - The data runs from 2024-01-01 to 2025-12-31. Treat 2025-12-31 as today.
+  - Attendance exists for 2025 only.
+  - Text values are case-sensitive.
+
+tables:
+  departments: One row per department.
+  jobs: "One row per title and level. job_title: Analyst, Specialist, Engineer, Manager. job_level: Junior, Mid, Senior."
+  employees: "One row per person. status: Active, Terminated. employment_type: Full-time, Part-time, Contract. termination_date is NULL for active staff. manager_id points to employees.employee_id."
+  attendance: "One row per employee per scheduled weekday. status: Present, Remote, Late, Absent."
+  leave_types: "leave_name: Annual, Sick, Parental, Unpaid."
+  leave_requests: "status: Approved, Rejected, Pending."
+  payroll: One row per employee per month. pay_month is the first day of the month.
+  performance_reviews: One row per employee per year. rating runs from 1 (low) to 5 (high).
+  job_openings: "status: Open, Filled, Cancelled. closed_date is NULL while open."
+  applications: "One row per application. stage: Applied, Interview, Offer Declined, Rejected, Hired. source: LinkedIn, Referral, Job Board, Company Website."
+
+joins:
+  - employees.department_id = departments.department_id
+  - employees.job_id = jobs.job_id
+  - attendance.employee_id = employees.employee_id
+  - leave_requests.employee_id = employees.employee_id
+  - leave_requests.leave_type_id = leave_types.leave_type_id
+  - payroll.employee_id = employees.employee_id
+  - performance_reviews.employee_id = employees.employee_id
+  - job_openings.department_id = departments.department_id
+  - job_openings.job_id = jobs.job_id
+  - applications.opening_id = job_openings.opening_id
+
+metrics:
+  headcount:
+    synonyms: [headcount, how many employees, number of employees, staff count, workforce size]
+    definition: "COUNT(*) FROM employees WHERE status = 'Active'"
+  attrition_rate:
+    synonyms: [attrition, turnover, churn]
+    definition: "100.0 * employees with termination_date in the period / employees employed at any time in the period (hire_date <= period end AND (termination_date IS NULL OR termination_date >= period start))"
+  absence_rate:
+    synonyms: [absence rate, absenteeism, absent rate]
+    definition: "100.0 * COUNT(*) FILTER (WHERE attendance.status = 'Absent') / COUNT(*)"
+  remote_rate:
+    synonyms: [remote rate, share of remote, work from home, wfh]
+    definition: "100.0 * COUNT(*) FILTER (WHERE attendance.status = 'Remote') / COUNT(*)"
+  gross_pay:
+    synonyms: [gross pay, gross payroll, payroll cost, total payroll]
+    definition: "SUM(payroll.base_pay + payroll.overtime_pay)"
+  net_pay:
+    synonyms: [net pay, take-home, take home]
+    definition: "SUM(payroll.net_pay)"
+  leave_days_taken:
+    synonyms: [leave days, days of leave, time off, pto, days off]
+    definition: "SUM(leave_requests.days_requested) WHERE leave_requests.status = 'Approved'"
+  time_to_fill:
+    synonyms: [time to fill, days to fill, fill time]
+    definition: "AVG(closed_date - opened_date) FROM job_openings WHERE status = 'Filled'"
+  hire_rate:
+    synonyms: [hire rate, conversion, success rate of applications]
+    definition: "100.0 * COUNT(*) FILTER (WHERE applications.stage = 'Hired') / COUNT(*)"
+  tenure_years:
+    synonyms: [tenure, years of service, length of service]
+    definition: "(DATE '2025-12-31' - hire_date) / 365.25 for active employees"

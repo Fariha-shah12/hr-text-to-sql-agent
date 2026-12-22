@@ -1,0 +1,23 @@
+# Every endpoint must be OpenAI-compatible. Secrets and URLs come from environment variables.
+# Fill in the prices yourself from your provider's pricing page. Until then, cost shows as n/a.
+models:
+  large:                       # For example, an Azure OpenAI deployment
+    base_url_env: LARGE_BASE_URL
+    api_key_env: LARGE_API_KEY
+    model_env: LARGE_MODEL
+    usd_per_million_input: null
+    usd_per_million_output: null
+    request: {}                # Some reasoning models reject temperature, so it is not set here
+  small:                       # The model you serve with vLLM
+    base_url_env: SMALL_BASE_URL
+    base_url: http://localhost:8000/v1
+    api_key_env: SMALL_API_KEY
+    model_env: SMALL_MODEL
+    model: hr-sql
+    gpu_usd_per_hour: null
+    request: {temperature: 0, max_tokens: 400}
+
+agent:
+  max_attempts: 3              # First try plus two repairs
+router:
+  threshold: 3                 # Questions scoring this or higher go straight to the large model

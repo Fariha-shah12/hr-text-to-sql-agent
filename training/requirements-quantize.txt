@@ -1,0 +1,2 @@
+llmcompressor>=0.12
+datasets>=4.0

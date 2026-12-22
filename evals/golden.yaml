@@ -1,0 +1,319 @@
+# Hand-written questions with reference SQL. Never train on these.
+# dev: tune prompts and the router here. test: report results from here only.
+# ordered: true means row order is part of the correct answer.
+- id: q01
+  split: dev
+  difficulty: easy
+  question: How many employees are currently active?
+  sql: SELECT COUNT(*) FROM employees WHERE status = 'Active'
+- id: q02
+  split: dev
+  difficulty: easy
+  question: Which departments are located in Dallas?
+  sql: SELECT department_name FROM departments WHERE location = 'Dallas'
+- id: q03
+  split: dev
+  difficulty: easy
+  question: How many leave requests are pending?
+  sql: SELECT COUNT(*) FROM leave_requests WHERE status = 'Pending'
+- id: q04
+  split: dev
+  difficulty: medium
+  question: What is the headcount of each department?
+  sql: SELECT d.department_name, COUNT(*) FROM employees e JOIN departments d USING (department_id)
+    WHERE e.status = 'Active' GROUP BY 1
+- id: q05
+  split: dev
+  difficulty: medium
+  question: What was the total net pay in March 2025?
+  sql: SELECT SUM(net_pay) FROM payroll WHERE pay_month = DATE '2025-03-01'
+- id: q06
+  split: dev
+  difficulty: medium
+  question: Which application source produced the most hires?
+  sql: SELECT source FROM applications WHERE stage = 'Hired' GROUP BY source ORDER BY COUNT(*) DESC
+    LIMIT 1
+- id: q07
+  split: dev
+  difficulty: hard
+  question: What was the attrition rate in 2025, as a percentage?
+  sql: SELECT 100.0 * COUNT(*) FILTER (WHERE termination_date BETWEEN DATE '2025-01-01' AND DATE
+    '2025-12-31') / COUNT(*) FROM employees WHERE hire_date <= DATE '2025-12-31' AND (termination_date
+    IS NULL OR termination_date >= DATE '2025-01-01')
+- id: q08
+  split: dev
+  difficulty: hard
+  question: Which active employees have never requested leave? Return their employee IDs.
+  sql: SELECT e.employee_id FROM employees e WHERE e.status = 'Active' AND NOT EXISTS (SELECT 1 FROM
+    leave_requests l WHERE l.employee_id = e.employee_id)
+- id: q09
+  split: dev
+  difficulty: hard
+  question: What is the absence rate by department in 2025, as a percentage?
+  sql: SELECT d.department_name, 100.0 * COUNT(*) FILTER (WHERE a.status = 'Absent') / COUNT(*) FROM
+    attendance a JOIN employees e USING (employee_id) JOIN departments d USING (department_id) GROUP
+    BY 1
+- id: q10
+  split: dev
+  difficulty: hard
+  question: Who is the highest-paid active employee in each department? Return the department name
+    and employee ID.
+  sql: SELECT d.department_name, e.employee_id FROM employees e JOIN departments d USING (department_id)
+    WHERE e.status = 'Active' QUALIFY RANK() OVER (PARTITION BY e.department_id ORDER BY e.annual_salary
+    DESC) = 1
+- id: q11
+  split: test
+  difficulty: easy
+  question: How many employees have been terminated?
+  sql: SELECT COUNT(*) FROM employees WHERE status = 'Terminated'
+- id: q12
+  split: test
+  difficulty: easy
+  question: What is the annual budget of the Engineering department?
+  sql: SELECT annual_budget FROM departments WHERE department_name = 'Engineering'
+- id: q13
+  split: test
+  difficulty: easy
+  question: List the leave types that are unpaid.
+  sql: SELECT leave_name FROM leave_types WHERE NOT is_paid
+- id: q14
+  split: test
+  difficulty: easy
+  question: How many people were hired in 2024?
+  sql: SELECT COUNT(*) FROM employees WHERE hire_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'
+- id: q15
+  split: test
+  difficulty: easy
+  question: How many job openings are currently open?
+  sql: SELECT COUNT(*) FROM job_openings WHERE status = 'Open'
+- id: q16
+  split: test
+  difficulty: easy
+  question: What is the highest annual salary among active employees?
+  sql: SELECT MAX(annual_salary) FROM employees WHERE status = 'Active'
+- id: q17
+  split: test
+  difficulty: easy
+  question: How many active contractors do we have?
+  sql: SELECT COUNT(*) FROM employees WHERE status = 'Active' AND employment_type = 'Contract'
+- id: q18
+  split: test
+  difficulty: easy
+  question: How many applications came from LinkedIn?
+  sql: SELECT COUNT(*) FROM applications WHERE source = 'LinkedIn'
+- id: q19
+  split: test
+  difficulty: easy
+  question: How many days of sick leave are allowed?
+  sql: SELECT days_allowed FROM leave_types WHERE leave_name = 'Sick'
+- id: q20
+  split: test
+  difficulty: easy
+  question: How many employees received a rating of 5 in 2025?
+  sql: SELECT COUNT(*) FROM performance_reviews WHERE review_year = 2025 AND rating = 5
+- id: q21
+  split: test
+  difficulty: easy
+  question: What is the salary range for a Senior Engineer? Return the minimum and maximum.
+  sql: SELECT min_salary, max_salary FROM jobs WHERE job_title = 'Engineer' AND job_level = 'Senior'
+- id: q22
+  split: test
+  difficulty: easy
+  question: When was the most recent employee hired?
+  sql: SELECT MAX(hire_date) FROM employees
+- id: q23
+  split: test
+  difficulty: medium
+  question: What is the average annual salary of active employees by department?
+  sql: SELECT d.department_name, AVG(e.annual_salary) FROM employees e JOIN departments d USING (department_id)
+    WHERE e.status = 'Active' GROUP BY 1
+- id: q24
+  split: test
+  difficulty: medium
+  question: How many active employees work in Seattle?
+  sql: SELECT COUNT(*) FROM employees e JOIN departments d USING (department_id) WHERE d.location
+    = 'Seattle' AND e.status = 'Active'
+- id: q25
+  split: test
+  difficulty: medium
+  question: How many approved leave days were taken for each leave type?
+  sql: SELECT t.leave_name, SUM(l.days_requested) FROM leave_requests l JOIN leave_types t USING
+    (leave_type_id) WHERE l.status = 'Approved' GROUP BY 1
+- id: q26
+  split: test
+  difficulty: medium
+  question: List the five highest-paid active employees by employee ID, highest first.
+  sql: SELECT employee_id FROM employees WHERE status = 'Active' ORDER BY annual_salary DESC LIMIT
+    5
+  ordered: true
+- id: q27
+  split: test
+  difficulty: medium
+  question: What was the gross payroll for each month of 2025, in date order?
+  sql: SELECT pay_month, SUM(base_pay + overtime_pay) FROM payroll WHERE pay_month >= DATE '2025-01-01'
+    GROUP BY 1 ORDER BY 1
+  ordered: true
+- id: q28
+  split: test
+  difficulty: medium
+  question: How much overtime was paid to the Operations department in 2025?
+  sql: SELECT SUM(p.overtime_pay) FROM payroll p JOIN employees e USING (employee_id) JOIN departments
+    d USING (department_id) WHERE d.department_name = 'Operations' AND p.pay_month >= DATE '2025-01-01'
+- id: q29
+  split: test
+  difficulty: medium
+  question: What is the average performance rating per job level in 2025?
+  sql: SELECT j.job_level, AVG(r.rating) FROM performance_reviews r JOIN employees e USING (employee_id)
+    JOIN jobs j USING (job_id) WHERE r.review_year = 2025 GROUP BY 1
+- id: q30
+  split: test
+  difficulty: medium
+  question: How many times was each active Legal employee late in 2025? Include only employees who
+    were late at least once, and return employee IDs.
+  sql: SELECT e.employee_id, COUNT(*) FROM attendance a JOIN employees e USING (employee_id) JOIN
+    departments d USING (department_id) WHERE d.department_name = 'Legal' AND e.status = 'Active'
+    AND a.status = 'Late' GROUP BY 1
+- id: q31
+  split: test
+  difficulty: medium
+  question: What is the average time to fill, in days?
+  sql: SELECT AVG(closed_date - opened_date) FROM job_openings WHERE status = 'Filled'
+- id: q32
+  split: test
+  difficulty: medium
+  question: Which departments have more than 40 active employees?
+  sql: SELECT d.department_name FROM employees e JOIN departments d USING (department_id) WHERE e.status
+    = 'Active' GROUP BY 1 HAVING COUNT(*) > 40
+- id: q33
+  split: test
+  difficulty: medium
+  question: How many people report directly to each manager? Count active employees and return the
+    manager ID.
+  sql: SELECT manager_id, COUNT(*) FROM employees WHERE status = 'Active' AND manager_id IS NOT NULL
+    GROUP BY 1
+- id: q34
+  split: test
+  difficulty: medium
+  question: How many employees left in each quarter of 2025?
+  sql: SELECT EXTRACT(quarter FROM termination_date) AS quarter, COUNT(*) FROM employees WHERE termination_date
+    BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' GROUP BY 1
+- id: q35
+  split: test
+  difficulty: medium
+  question: How many applications did each Sales job opening receive? Return the opening ID.
+  sql: SELECT o.opening_id, COUNT(a.application_id) FROM job_openings o JOIN departments d USING
+    (department_id) LEFT JOIN applications a USING (opening_id) WHERE d.department_name = 'Sales'
+    GROUP BY 1
+- id: q36
+  split: test
+  difficulty: medium
+  question: What is the total number of hours worked by the Finance department in June 2025?
+  sql: SELECT SUM(a.hours_worked) FROM attendance a JOIN employees e USING (employee_id) JOIN departments
+    d USING (department_id) WHERE d.department_name = 'Finance' AND a.work_date BETWEEN DATE '2025-06-01'
+    AND DATE '2025-06-30'
+- id: q37
+  split: test
+  difficulty: hard
+  question: What share of attendance records were remote in each month of 2025, as a percentage,
+    in date order? Return the first day of the month.
+  sql: SELECT CAST(date_trunc('month', work_date) AS DATE), 100.0 * COUNT(*) FILTER (WHERE status
+    = 'Remote') / COUNT(*) FROM attendance GROUP BY 1 ORDER BY 1
+  ordered: true
+- id: q38
+  split: test
+  difficulty: hard
+  question: Which active employees earn more than the average salary of active employees in their
+    own department? Return employee IDs.
+  sql: SELECT employee_id FROM employees WHERE status = 'Active' QUALIFY annual_salary > AVG(annual_salary)
+    OVER (PARTITION BY department_id)
+- id: q39
+  split: test
+  difficulty: hard
+  question: Which employees improved their performance rating from 2024 to 2025? Return employee
+    IDs.
+  sql: SELECT a.employee_id FROM performance_reviews a JOIN performance_reviews b USING (employee_id)
+    WHERE a.review_year = 2024 AND b.review_year = 2025 AND b.rating > a.rating
+- id: q40
+  split: test
+  difficulty: hard
+  question: What was the 2025 attrition rate for each department, as a percentage?
+  sql: SELECT d.department_name, 100.0 * COUNT(*) FILTER (WHERE e.termination_date BETWEEN DATE '2025-01-01'
+    AND DATE '2025-12-31') / COUNT(*) FROM employees e JOIN departments d USING (department_id) WHERE
+    e.hire_date <= DATE '2025-12-31' AND (e.termination_date IS NULL OR e.termination_date >= DATE
+    '2025-01-01') GROUP BY 1
+- id: q41
+  split: test
+  difficulty: hard
+  question: For each application source, what percentage of applications ended in a hire?
+  sql: SELECT source, 100.0 * COUNT(*) FILTER (WHERE stage = 'Hired') / COUNT(*) FROM applications
+    GROUP BY 1
+- id: q42
+  split: test
+  difficulty: hard
+  question: How did gross payroll change from each month to the next in 2025? Return the month and
+    the change from the previous month, in date order, with an empty value for January.
+  sql: SELECT pay_month, SUM(base_pay + overtime_pay) - LAG(SUM(base_pay + overtime_pay)) OVER (ORDER
+    BY pay_month) FROM payroll WHERE pay_month >= DATE '2025-01-01' GROUP BY pay_month ORDER BY pay_month
+  ordered: true
+- id: q43
+  split: test
+  difficulty: hard
+  question: Which departments spent more than 80 percent of their annual budget on gross pay in 2025?
+  sql: SELECT d.department_name FROM payroll p JOIN employees e USING (employee_id) JOIN departments
+    d USING (department_id) WHERE p.pay_month >= DATE '2025-01-01' GROUP BY d.department_name, d.annual_budget
+    HAVING SUM(p.base_pay + p.overtime_pay) > 0.8 * d.annual_budget
+- id: q44
+  split: test
+  difficulty: hard
+  question: Which active employees took more approved annual leave days in 2025 than the allowance?
+    Count leave by its start date and return employee IDs.
+  sql: SELECT l.employee_id FROM leave_requests l JOIN employees e USING (employee_id) JOIN leave_types
+    t USING (leave_type_id) WHERE e.status = 'Active' AND l.status = 'Approved' AND t.leave_name
+    = 'Annual' AND EXTRACT(year FROM l.start_date) = 2025 GROUP BY l.employee_id, t.days_allowed
+    HAVING SUM(l.days_requested) > t.days_allowed
+- id: q45
+  split: test
+  difficulty: hard
+  question: What is the median tenure in years of active employees by department?
+  sql: SELECT d.department_name, MEDIAN((DATE '2025-12-31' - e.hire_date) / 365.25) FROM employees
+    e JOIN departments d USING (department_id) WHERE e.status = 'Active' GROUP BY 1
+- id: q46
+  split: test
+  difficulty: hard
+  question: Which active employees have a salary below the midpoint of their job's salary range and
+    a 2025 rating of 4 or higher? Return employee IDs.
+  sql: SELECT e.employee_id FROM employees e JOIN jobs j USING (job_id) JOIN performance_reviews
+    r USING (employee_id) WHERE e.status = 'Active' AND r.review_year = 2025 AND r.rating >= 4 AND
+    e.annual_salary < (j.min_salary + j.max_salary) / 2
+- id: q47
+  split: test
+  difficulty: hard
+  question: What are the two most common leave types in each department by number of approved requests?
+    Return the department name and leave name, and keep ties.
+  sql: SELECT d.department_name, t.leave_name FROM leave_requests l JOIN employees e USING (employee_id)
+    JOIN departments d USING (department_id) JOIN leave_types t USING (leave_type_id) WHERE l.status
+    = 'Approved' GROUP BY 1, 2 QUALIFY RANK() OVER (PARTITION BY d.department_name ORDER BY COUNT(*)
+    DESC) <= 2
+- id: q48
+  split: test
+  difficulty: hard
+  question: Which departments do not have any job openings that are currently open?
+  sql: SELECT department_name FROM departments WHERE department_id NOT IN (SELECT department_id
+    FROM job_openings WHERE status = 'Open')
+- id: q49
+  split: test
+  difficulty: hard
+  question: What is the running total of new hires by month in 2024, in date order? Return the first
+    day of the month, only for months with hires.
+  sql: SELECT CAST(date_trunc('month', hire_date) AS DATE) AS m, SUM(COUNT(*)) OVER (ORDER BY CAST(date_trunc('month',
+    hire_date) AS DATE)) FROM employees WHERE EXTRACT(year FROM hire_date) = 2024 GROUP BY 1 ORDER
+    BY 1
+  ordered: true
+- id: q50
+  split: test
+  difficulty: hard
+  question: Compare the average annual salary of active employees rated 4 or 5 in 2025 with those
+    rated 1 or 2. Return the difference, high minus low.
+  sql: SELECT AVG(e.annual_salary) FILTER (WHERE r.rating >= 4) - AVG(e.annual_salary) FILTER (WHERE
+    r.rating <= 2) FROM employees e JOIN performance_reviews r USING (employee_id) WHERE e.status
+    = 'Active' AND r.review_year = 2025

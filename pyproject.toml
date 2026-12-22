@@ -1,0 +1,25 @@
+[project]
+name = "hr-text-to-sql-agent"
+version = "0.1.0"
+description = "Text-to-SQL agent with a fine-tuned small model, MCP tools, routing and evaluation"
+requires-python = ">=3.11"
+dependencies = ["duckdb>=1.4", "mcp>=2.4,<3", "openai>=2", "pandas>=2.2", "pyyaml>=6", "sqlglot>=27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
