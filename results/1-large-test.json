@@ -1,0 +1,1700 @@
+{
+  "label": "1 large",
+  "split": "test",
+  "summary": {
+    "questions": 40,
+    "runs": 3,
+    "accuracy": 98.33333333333333,
+    "accuracy_std": 1.4433756729740643,
+    "by_difficulty": {
+      "easy": 100.0,
+      "medium": 95.23809523809524,
+      "hard": 100.0
+    },
+    "p50_seconds": 1.3780999999999999,
+    "p95_seconds": 2.460335,
+    "usd_per_1k": 4.346916666666667
+  },
+  "records": [
+    {
+      "run": 1,
+      "id": "q11",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS terminated_employees\nFROM employees\nWHERE status = 'Terminated'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3291,
+      "cost_usd": 0.003192,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q12",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT annual_budget\nFROM departments\nWHERE department_name = 'Engineering'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.6528,
+      "cost_usd": 0.002988,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q13",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT leave_type_id, leave_name, days_allowed\nFROM leave_types\nWHERE is_paid = FALSE\nORDER BY leave_type_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.9022,
+      "cost_usd": 0.003302,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q14",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS hires_2024\nFROM employees\nWHERE hire_date >= DATE '2024-01-01'\n  AND hire_date < DATE '2025-01-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3692,
+      "cost_usd": 0.00395,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q15",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS open_job_openings\nFROM job_openings\nWHERE status = 'Open'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.94,
+      "cost_usd": 0.003198,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q16",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT MAX(annual_salary) AS highest_annual_salary\nFROM employees\nWHERE status = 'Active'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8241,
+      "cost_usd": 0.003096,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q17",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS active_contractors\nFROM employees\nWHERE status = 'Active'\n  AND employment_type = 'Contract'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.9668,
+      "cost_usd": 0.003488,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q18",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS linkedin_applications\nFROM applications\nWHERE source = 'LinkedIn'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.7984,
+      "cost_usd": 0.003094,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q19",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT days_allowed\nFROM leave_types\nWHERE leave_name = 'Sick'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.7443,
+      "cost_usd": 0.003004,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q20",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(DISTINCT employee_id) AS employees_rated_5\nFROM performance_reviews\nWHERE review_year = 2025\n  AND rating = 5",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1094,
+      "cost_usd": 0.003756,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q21",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT min_salary, max_salary\nFROM jobs\nWHERE job_title = 'Engineer'\n  AND job_level = 'Senior'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8591,
+      "cost_usd": 0.003202,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q22",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT MAX(hire_date) AS most_recent_hire_date\nFROM employees",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1287,
+      "cost_usd": 0.00349,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q23",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    d.department_name,\n    ROUND(AVG(e.annual_salary), 2) AS avg_annual_salary\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nORDER BY avg_annual_salary DESC",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.252,
+      "cost_usd": 0.004028,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q24",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS active_employees\nFROM employees e\nJOIN departments d ON e.department_id = d.department_id\nWHERE e.status = 'Active'\n  AND d.location = 'Seattle'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1677,
+      "cost_usd": 0.003662,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q25",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    lt.leave_name,\n    COALESCE(SUM(lr.days_requested), 0) AS leave_days_taken\nFROM leave_types AS lt\nLEFT JOIN leave_requests AS lr\n    ON lr.leave_type_id = lt.leave_type_id\n    AND lr.status = 'Approved'\nGROUP BY lt.leave_name\nORDER BY leave_days_taken DESC, lt.leave_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.6136,
+      "cost_usd": 0.004682,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q26",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT employee_id, annual_salary\nFROM employees\nWHERE status = 'Active'\nORDER BY annual_salary DESC, employee_id\nLIMIT 5",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.382,
+      "cost_usd": 0.00405,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q27",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    pay_month,\n    SUM(base_pay + overtime_pay) AS gross_pay\nFROM payroll\nWHERE pay_month >= DATE '2025-01-01'\n  AND pay_month < DATE '2026-01-01'\nGROUP BY pay_month\nORDER BY pay_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.0809,
+      "cost_usd": 0.003848,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q28",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT COALESCE(SUM(p.overtime_pay), 0) AS total_overtime_pay\nFROM payroll AS p\nJOIN employees AS e ON p.employee_id = e.employee_id\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE d.department_name = 'Operations'\n  AND p.pay_month >= DATE '2025-01-01'\n  AND p.pay_month < DATE '2026-01-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7808,
+      "cost_usd": 0.004706,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q29",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    j.job_level,\n    ROUND(AVG(pr.rating), 2) AS avg_rating,\n    COUNT(*) AS review_count\nFROM performance_reviews AS pr\nJOIN employees AS e ON pr.employee_id = e.employee_id\nJOIN jobs AS j ON e.job_id = j.job_id\nWHERE pr.review_year = 2025\nGROUP BY j.job_level\nORDER BY CASE j.job_level WHEN 'Junior' THEN 1 WHEN 'Mid' THEN 2 WHEN 'Senior' THEN 3 END",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7304,
+      "cost_usd": 0.0051,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q30",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    e.employee_id,\n    COUNT(*) AS late_count\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nJOIN attendance AS a\n    ON a.employee_id = e.employee_id\nWHERE d.department_name = 'Legal'\n  AND e.status = 'Active'\n  AND a.status = 'Late'\n  AND a.work_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\nGROUP BY e.employee_id\nORDER BY late_count DESC, e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.802,
+      "cost_usd": 0.005052,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q31",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT AVG(closed_date - opened_date) AS avg_time_to_fill_days\nFROM job_openings\nWHERE status = 'Filled'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.0979,
+      "cost_usd": 0.003672,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q32",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    COUNT(*) AS active_employees\nFROM employees e\nJOIN departments d ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nHAVING COUNT(*) > 40\nORDER BY active_employees DESC, d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4253,
+      "cost_usd": 0.004056,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q33",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    manager_id,\n    COUNT(*) AS direct_reports\nFROM employees\nWHERE status = 'Active'\n  AND manager_id IS NOT NULL\nGROUP BY manager_id\nORDER BY direct_reports DESC, manager_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2084,
+      "cost_usd": 0.003926,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q34",
+      "difficulty": "medium",
+      "correct": false,
+      "sql": "SELECT '2025-Q1' AS quarter, COUNT(*) AS employees_left\nFROM employees\nWHERE termination_date BETWEEN DATE '2025-01-01' AND DATE '2025-03-31'\nUNION ALL\nSELECT '2025-Q2' AS quarter, COUNT(*) AS employees_left\nFROM employees\nWHERE termination_date BETWEEN DATE '2025-04-01' AND DATE '2025-06-30'\nUNION ALL\nSELECT '2025-Q3' AS quarter, COUNT(*) AS employees_left\nFROM employees\nWHERE termination_date BETWEEN DATE '2025-07-01' AND DATE '2025-09-30'\nUNION ALL\nSELECT '2025-Q4' AS quarter, COUNT(*) AS employees_left\nFROM employees\nWHERE termination_date BETWEEN DATE '2025-10-01' AND DATE '2025-12-31'\nORDER BY quarter",
+      "error": null,
+      "attempts": 2,
+      "seconds": 5.1499,
+      "cost_usd": 0.013164,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q35",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    o.opening_id,\n    COUNT(a.application_id) AS application_count\nFROM job_openings AS o\nJOIN departments AS d\n    ON o.department_id = d.department_id\nLEFT JOIN applications AS a\n    ON a.opening_id = o.opening_id\nWHERE d.department_name = 'Sales'\nGROUP BY o.opening_id\nORDER BY o.opening_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.6214,
+      "cost_usd": 0.004664,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q36",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT COALESCE(SUM(a.hours_worked), 0) AS total_hours_worked\nFROM attendance AS a\nJOIN employees AS e ON a.employee_id = e.employee_id\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE d.department_name = 'Finance'\n  AND a.work_date >= DATE '2025-06-01'\n  AND a.work_date < DATE '2025-07-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7229,
+      "cost_usd": 0.004672,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q37",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    CAST(date_trunc('month', work_date) AS DATE) AS month_start,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'Remote') / COUNT(*), 2) AS remote_pct\nFROM attendance\nWHERE work_date >= DATE '2025-01-01'\n  AND work_date < DATE '2026-01-01'\nGROUP BY month_start\nORDER BY month_start",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5745,
+      "cost_usd": 0.004512,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q38",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT employee_id\nFROM (\n    SELECT\n        employee_id,\n        annual_salary,\n        AVG(annual_salary) OVER (PARTITION BY department_id) AS dept_avg_salary\n    FROM employees\n    WHERE status = 'Active'\n) AS active_employees\nWHERE annual_salary > dept_avg_salary\nORDER BY employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3125,
+      "cost_usd": 0.004138,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q39",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT r25.employee_id\nFROM performance_reviews AS r24\nJOIN performance_reviews AS r25\n  ON r25.employee_id = r24.employee_id\nWHERE r24.review_year = 2024\n  AND r25.review_year = 2025\n  AND r25.rating > r24.rating\nORDER BY r25.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3993,
+      "cost_usd": 0.003956,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q40",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    ROUND(\n        100.0 * COUNT(e.employee_id) FILTER (\n            WHERE e.termination_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n        ) / NULLIF(COUNT(e.employee_id), 0),\n        2\n    ) AS attrition_rate_pct\nFROM departments AS d\nLEFT JOIN employees AS e\n    ON e.department_id = d.department_id\n    AND e.hire_date <= DATE '2025-12-31'\n    AND (e.termination_date IS NULL OR e.termination_date >= DATE '2025-01-01')\nGROUP BY d.department_id, d.department_name\nORDER BY attrition_rate_pct DESC NULLS LAST, d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.461,
+      "cost_usd": 0.006174,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q41",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    source,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE stage = 'Hired') / COUNT(*), 2) AS hire_percentage\nFROM applications\nGROUP BY source\nORDER BY hire_percentage DESC, source",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3044,
+      "cost_usd": 0.004216,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q42",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "WITH monthly AS (\n    SELECT\n        pay_month,\n        SUM(base_pay + overtime_pay) AS gross_pay\n    FROM payroll\n    WHERE pay_month >= DATE '2025-01-01'\n      AND pay_month < DATE '2026-01-01'\n    GROUP BY pay_month\n)\nSELECT\n    pay_month AS month,\n    gross_pay - LAG(gross_pay) OVER (ORDER BY pay_month) AS change_from_previous_month\nFROM monthly\nORDER BY pay_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7065,
+      "cost_usd": 0.005076,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q43",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    d.annual_budget,\n    SUM(p.base_pay + p.overtime_pay) AS gross_pay,\n    ROUND(100.0 * SUM(p.base_pay + p.overtime_pay) / NULLIF(d.annual_budget, 0), 2) AS pct_of_budget\nFROM departments AS d\nJOIN employees AS e\n    ON e.department_id = d.department_id\nJOIN payroll AS p\n    ON p.employee_id = e.employee_id\nWHERE p.pay_month >= DATE '2025-01-01'\n  AND p.pay_month < DATE '2026-01-01'\nGROUP BY\n    d.department_id,\n    d.department_name,\n    d.annual_budget\nHAVING SUM(p.base_pay + p.overtime_pay) > 0.8 * d.annual_budget\nORDER BY pct_of_budget DESC",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.5282,
+      "cost_usd": 0.006596,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q44",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT e.employee_id\nFROM employees AS e\nJOIN leave_requests AS lr ON lr.employee_id = e.employee_id\nJOIN leave_types AS lt ON lr.leave_type_id = lt.leave_type_id\nWHERE e.status = 'Active'\n  AND lt.leave_name = 'Annual'\n  AND lr.status = 'Approved'\n  AND lr.start_date >= DATE '2025-01-01'\n  AND lr.start_date < DATE '2026-01-01'\nGROUP BY e.employee_id, lt.days_allowed\nHAVING SUM(lr.days_requested) > lt.days_allowed\nORDER BY e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.9186,
+      "cost_usd": 0.005552,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q45",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_name,\n    MEDIAN((DATE '2025-12-31' - e.hire_date) / 365.25) AS median_tenure_years\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nORDER BY median_tenure_years DESC, d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7703,
+      "cost_usd": 0.005028,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q46",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT e.employee_id\nFROM employees AS e\nJOIN jobs AS j ON e.job_id = j.job_id\nJOIN performance_reviews AS pr ON pr.employee_id = e.employee_id\nWHERE e.status = 'Active'\n  AND e.annual_salary < (j.min_salary + j.max_salary) / 2\n  AND pr.review_year = 2025\n  AND pr.rating >= 4\nORDER BY e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5591,
+      "cost_usd": 0.00457,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q47",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "WITH counts AS (\n    SELECT\n        d.department_id,\n        d.department_name,\n        lt.leave_name,\n        COUNT(*) AS approved_requests\n    FROM leave_requests lr\n    JOIN employees e ON lr.employee_id = e.employee_id\n    JOIN departments d ON e.department_id = d.department_id\n    JOIN leave_types lt ON lr.leave_type_id = lt.leave_type_id\n    WHERE lr.status = 'Approved'\n    GROUP BY d.department_id, d.department_name, lt.leave_name\n)\nSELECT\n    department_name,\n    leave_name\nFROM counts\nQUALIFY RANK() OVER (PARTITION BY department_id ORDER BY approved_requests DESC) <= 2\nORDER BY department_name, approved_requests DESC, leave_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.6028,
+      "cost_usd": 0.00642,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q48",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT d.department_id, d.department_name\nFROM departments AS d\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM job_openings AS o\n    WHERE o.department_id = d.department_id\n      AND o.status = 'Open'\n)\nORDER BY d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4519,
+      "cost_usd": 0.004142,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q49",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    CAST(DATE_TRUNC('month', hire_date) AS DATE) AS hire_month,\n    SUM(COUNT(*)) OVER (ORDER BY CAST(DATE_TRUNC('month', hire_date) AS DATE)) AS running_total\nFROM employees\nWHERE hire_date >= DATE '2024-01-01'\n  AND hire_date < DATE '2025-01-01'\nGROUP BY hire_month\nORDER BY hire_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.9683,
+      "cost_usd": 0.00521,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 1,
+      "id": "q50",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    AVG(e.annual_salary) FILTER (WHERE pr.rating IN (4, 5))\n  - AVG(e.annual_salary) FILTER (WHERE pr.rating IN (1, 2)) AS salary_difference_high_minus_low\nFROM employees AS e\nJOIN performance_reviews AS pr\n  ON pr.employee_id = e.employee_id\nWHERE e.status = 'Active'\n  AND pr.review_year = 2025",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5959,
+      "cost_usd": 0.004786,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q11",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS terminated_employees\nFROM employees\nWHERE status = 'Terminated'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8953,
+      "cost_usd": 0.003382,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q12",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT annual_budget\nFROM departments\nWHERE department_name = 'Engineering'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8234,
+      "cost_usd": 0.003048,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q13",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT leave_type_id, leave_name, days_allowed\nFROM leave_types\nWHERE is_paid = FALSE\nORDER BY leave_type_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8669,
+      "cost_usd": 0.003302,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q14",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS hires_2024\nFROM employees\nWHERE hire_date >= DATE '2024-01-01'\n  AND hire_date < DATE '2025-01-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4179,
+      "cost_usd": 0.00414,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q15",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS open_job_openings\nFROM job_openings\nWHERE status = 'Open'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.7153,
+      "cost_usd": 0.003058,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q16",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT MAX(annual_salary) AS highest_annual_salary\nFROM employees\nWHERE status = 'Active'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8729,
+      "cost_usd": 0.003156,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q17",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS active_contractors\nFROM employees\nWHERE status = 'Active'\n  AND employment_type = 'Contract'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.0838,
+      "cost_usd": 0.003468,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q18",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS linkedin_applications\nFROM applications\nWHERE source = 'LinkedIn'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.7599,
+      "cost_usd": 0.003094,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q19",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT days_allowed\nFROM leave_types\nWHERE leave_name = 'Sick'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.9448,
+      "cost_usd": 0.003394,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q20",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(DISTINCT employee_id) AS employees_rated_5\nFROM performance_reviews\nWHERE review_year = 2025\n  AND rating = 5",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1373,
+      "cost_usd": 0.003696,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q21",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT min_salary, max_salary\nFROM jobs\nWHERE job_title = 'Engineer'\n  AND job_level = 'Senior'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.7886,
+      "cost_usd": 0.003202,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q22",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT employee_id, first_name, last_name, hire_date\nFROM employees\nWHERE hire_date = (SELECT MAX(hire_date) FROM employees WHERE hire_date <= DATE '2025-12-31')\nORDER BY employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.816,
+      "cost_usd": 0.00433,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q23",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    ROUND(AVG(e.annual_salary), 2) AS avg_annual_salary\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nORDER BY avg_annual_salary DESC",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4165,
+      "cost_usd": 0.004318,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q24",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS active_employees\nFROM employees AS e\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE e.status = 'Active'\n  AND d.location = 'Seattle'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2883,
+      "cost_usd": 0.003812,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q25",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    lt.leave_name,\n    COALESCE(SUM(lr.days_requested), 0) AS leave_days_taken\nFROM leave_types AS lt\nLEFT JOIN leave_requests AS lr\n    ON lr.leave_type_id = lt.leave_type_id\n    AND lr.status = 'Approved'\nGROUP BY lt.leave_name\nORDER BY leave_days_taken DESC, lt.leave_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.6166,
+      "cost_usd": 0.004672,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q26",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT employee_id, first_name, last_name, annual_salary\nFROM employees\nWHERE status = 'Active'\nORDER BY annual_salary DESC, employee_id\nLIMIT 5",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1752,
+      "cost_usd": 0.00344,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q27",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    pay_month,\n    SUM(base_pay + overtime_pay) AS gross_pay\nFROM payroll\nWHERE pay_month >= DATE '2025-01-01'\n  AND pay_month < DATE '2026-01-01'\nGROUP BY pay_month\nORDER BY pay_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1514,
+      "cost_usd": 0.003848,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q28",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT COALESCE(SUM(p.overtime_pay), 0) AS total_overtime_pay_2025\nFROM payroll p\nJOIN employees e ON e.employee_id = p.employee_id\nJOIN departments d ON d.department_id = e.department_id\nWHERE d.department_name = 'Operations'\n  AND p.pay_month >= DATE '2025-01-01'\n  AND p.pay_month < DATE '2026-01-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4703,
+      "cost_usd": 0.004566,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q29",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT j.job_level,\n       ROUND(AVG(pr.rating), 2) AS avg_rating,\n       COUNT(*) AS review_count\nFROM performance_reviews pr\nJOIN employees e ON e.employee_id = pr.employee_id\nJOIN jobs j ON j.job_id = e.job_id\nWHERE pr.review_year = 2025\nGROUP BY j.job_level\nORDER BY CASE j.job_level WHEN 'Junior' THEN 1 WHEN 'Mid' THEN 2 WHEN 'Senior' THEN 3 END",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5631,
+      "cost_usd": 0.0047,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q30",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT a.employee_id, COUNT(*) AS late_count\nFROM attendance AS a\nJOIN employees AS e ON a.employee_id = e.employee_id\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE d.department_name = 'Legal'\n  AND e.status = 'Active'\n  AND a.status = 'Late'\n  AND a.work_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\nGROUP BY a.employee_id\nORDER BY late_count DESC, a.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7382,
+      "cost_usd": 0.004862,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q31",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT AVG(closed_date - opened_date) AS avg_time_to_fill_days\nFROM job_openings\nWHERE status = 'Filled'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.9967,
+      "cost_usd": 0.003662,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q32",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    COUNT(*) AS active_employees\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nHAVING COUNT(*) > 40\nORDER BY active_employees DESC, d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2292,
+      "cost_usd": 0.004046,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q33",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    manager_id,\n    COUNT(*) AS direct_reports\nFROM employees\nWHERE status = 'Active'\n  AND manager_id IS NOT NULL\nGROUP BY manager_id\nORDER BY direct_reports DESC, manager_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3742,
+      "cost_usd": 0.004056,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q34",
+      "difficulty": "medium",
+      "correct": false,
+      "sql": "SELECT\n    'Q' || q.quarter_num AS quarter,\n    COUNT(e.employee_id) AS employees_left\nFROM (VALUES (1), (2), (3), (4)) AS q(quarter_num)\nLEFT JOIN employees AS e\n    ON QUARTER(e.termination_date) = q.quarter_num\n    AND e.termination_date >= DATE '2025-01-01'\n    AND e.termination_date < DATE '2026-01-01'\nGROUP BY q.quarter_num\nORDER BY q.quarter_num",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.5453,
+      "cost_usd": 0.005812,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q35",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    o.opening_id,\n    COUNT(a.application_id) AS application_count\nFROM job_openings AS o\nJOIN departments AS d\n    ON o.department_id = d.department_id\nLEFT JOIN applications AS a\n    ON a.opening_id = o.opening_id\nWHERE d.department_name = 'Sales'\nGROUP BY o.opening_id\nORDER BY o.opening_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5298,
+      "cost_usd": 0.004474,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q36",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT SUM(a.hours_worked) AS total_hours_worked\nFROM attendance AS a\nJOIN employees AS e ON a.employee_id = e.employee_id\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE d.department_name = 'Finance'\n  AND a.work_date >= DATE '2025-06-01'\n  AND a.work_date < DATE '2025-07-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2061,
+      "cost_usd": 0.004122,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q37",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    CAST(date_trunc('month', work_date) AS DATE) AS month_start,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE status = 'Remote') / COUNT(*), 2) AS remote_pct\nFROM attendance\nWHERE work_date >= DATE '2025-01-01'\n  AND work_date < DATE '2026-01-01'\nGROUP BY month_start\nORDER BY month_start",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3825,
+      "cost_usd": 0.004412,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q38",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT employee_id\nFROM (\n    SELECT\n        employee_id,\n        annual_salary,\n        AVG(annual_salary) OVER (PARTITION BY department_id) AS dept_avg_salary\n    FROM employees\n    WHERE status = 'Active'\n) AS active_employees\nWHERE annual_salary > dept_avg_salary\nORDER BY employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3679,
+      "cost_usd": 0.004128,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q39",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT r25.employee_id\nFROM performance_reviews AS r24\nJOIN performance_reviews AS r25\n  ON r25.employee_id = r24.employee_id\nWHERE r24.review_year = 2024\n  AND r25.review_year = 2025\n  AND r25.rating > r24.rating\nORDER BY r25.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1026,
+      "cost_usd": 0.003946,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q40",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    ROUND(\n        100.0 * COUNT(e.employee_id) FILTER (\n            WHERE e.termination_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n        ) / NULLIF(COUNT(e.employee_id), 0),\n        2\n    ) AS attrition_rate_pct\nFROM departments AS d\nLEFT JOIN employees AS e\n    ON e.department_id = d.department_id\n    AND e.hire_date <= DATE '2025-12-31'\n    AND (e.termination_date IS NULL OR e.termination_date >= DATE '2025-01-01')\nGROUP BY d.department_id, d.department_name\nORDER BY attrition_rate_pct DESC NULLS LAST, d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.2866,
+      "cost_usd": 0.006194,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q41",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    source,\n    COUNT(*) AS total_applications,\n    COUNT(*) FILTER (WHERE stage = 'Hired') AS hires,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE stage = 'Hired') / COUNT(*), 2) AS hire_percentage\nFROM applications\nGROUP BY source\nORDER BY hire_percentage DESC, source",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.6861,
+      "cost_usd": 0.004646,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q42",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    pay_month AS month,\n    SUM(base_pay + overtime_pay)\n      - LAG(SUM(base_pay + overtime_pay)) OVER (ORDER BY pay_month) AS change_from_previous_month\nFROM payroll\nWHERE pay_month >= DATE '2025-01-01'\n  AND pay_month < DATE '2026-01-01'\nGROUP BY pay_month\nORDER BY pay_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5724,
+      "cost_usd": 0.004806,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q43",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    d.annual_budget,\n    SUM(p.base_pay + p.overtime_pay) AS gross_pay,\n    ROUND(100.0 * SUM(p.base_pay + p.overtime_pay) / NULLIF(d.annual_budget, 0), 2) AS pct_of_budget\nFROM payroll AS p\nJOIN employees AS e ON p.employee_id = e.employee_id\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE p.pay_month >= DATE '2025-01-01'\n  AND p.pay_month < DATE '2026-01-01'\nGROUP BY d.department_id, d.department_name, d.annual_budget\nHAVING SUM(p.base_pay + p.overtime_pay) > 0.8 * d.annual_budget\nORDER BY pct_of_budget DESC",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.2411,
+      "cost_usd": 0.006186,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q44",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT e.employee_id\nFROM employees AS e\nJOIN leave_requests AS lr ON lr.employee_id = e.employee_id\nJOIN leave_types AS lt ON lt.leave_type_id = lr.leave_type_id\nWHERE e.status = 'Active'\n  AND lt.leave_name = 'Annual'\n  AND lr.status = 'Approved'\n  AND lr.start_date >= DATE '2025-01-01'\n  AND lr.start_date < DATE '2026-01-01'\nGROUP BY e.employee_id, lt.days_allowed\nHAVING SUM(lr.days_requested) > lt.days_allowed\nORDER BY e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.0337,
+      "cost_usd": 0.005672,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q45",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_name,\n    MEDIAN((DATE '2025-12-31' - e.hire_date) / 365.25) AS median_tenure_years\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nORDER BY d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.6898,
+      "cost_usd": 0.004728,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q46",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT e.employee_id\nFROM employees AS e\nJOIN jobs AS j ON e.job_id = j.job_id\nJOIN performance_reviews AS pr ON e.employee_id = pr.employee_id\nWHERE e.status = 'Active'\n  AND e.annual_salary < (j.min_salary + j.max_salary) / 2\n  AND pr.review_year = 2025\n  AND pr.rating >= 4\nORDER BY e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.311,
+      "cost_usd": 0.00433,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q47",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT d.department_name, lt.leave_name\nFROM leave_requests AS lr\nJOIN employees AS e ON e.employee_id = lr.employee_id\nJOIN departments AS d ON d.department_id = e.department_id\nJOIN leave_types AS lt ON lt.leave_type_id = lr.leave_type_id\nWHERE lr.status = 'Approved'\nGROUP BY d.department_id, d.department_name, lt.leave_name\nQUALIFY RANK() OVER (PARTITION BY d.department_id ORDER BY COUNT(*) DESC) <= 2\nORDER BY d.department_name, COUNT(*) DESC, lt.leave_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.2768,
+      "cost_usd": 0.00573,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q48",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT d.department_id, d.department_name\nFROM departments AS d\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM job_openings AS o\n    WHERE o.department_id = d.department_id\n      AND o.status = 'Open'\n)\nORDER BY d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3689,
+      "cost_usd": 0.004032,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q49",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    CAST(date_trunc('month', hire_date) AS DATE) AS hire_month,\n    SUM(COUNT(*)) OVER (ORDER BY CAST(date_trunc('month', hire_date) AS DATE)) AS running_total_hires\nFROM employees\nWHERE hire_date >= DATE '2024-01-01'\n  AND hire_date < DATE '2025-01-01'\nGROUP BY hire_month\nORDER BY hire_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5182,
+      "cost_usd": 0.00463,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 2,
+      "id": "q50",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    AVG(e.annual_salary) FILTER (WHERE pr.rating IN (4, 5))\n    - AVG(e.annual_salary) FILTER (WHERE pr.rating IN (1, 2)) AS salary_difference_high_minus_low\nFROM employees AS e\nJOIN performance_reviews AS pr\n    ON pr.employee_id = e.employee_id\nWHERE e.status = 'Active'\n  AND pr.review_year = 2025",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.736,
+      "cost_usd": 0.004816,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q11",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS terminated_employees\nFROM employees\nWHERE status = 'Terminated'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.0779,
+      "cost_usd": 0.003582,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q12",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT annual_budget\nFROM departments\nWHERE department_name = 'Engineering'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8451,
+      "cost_usd": 0.003048,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q13",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT leave_type_id, leave_name, days_allowed\nFROM leave_types\nWHERE is_paid = FALSE\nORDER BY leave_type_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.9801,
+      "cost_usd": 0.003312,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q14",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS hires_2024\nFROM employees\nWHERE hire_date >= DATE '2024-01-01'\n  AND hire_date < DATE '2025-01-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1482,
+      "cost_usd": 0.00382,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q15",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS open_job_openings\nFROM job_openings\nWHERE status = 'Open'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.0553,
+      "cost_usd": 0.003198,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q16",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT MAX(annual_salary) AS highest_annual_salary\nFROM employees\nWHERE status = 'Active'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.814,
+      "cost_usd": 0.003096,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q17",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS active_contractors\nFROM employees\nWHERE status = 'Active'\n  AND employment_type = 'Contract'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1128,
+      "cost_usd": 0.003428,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q18",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS linkedin_applications\nFROM applications\nWHERE source = 'LinkedIn'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.7797,
+      "cost_usd": 0.003094,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q19",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT days_allowed\nFROM leave_types\nWHERE leave_name = 'Sick'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.6814,
+      "cost_usd": 0.003004,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q20",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS employees_rated_5\nFROM performance_reviews\nWHERE review_year = 2025\n  AND rating = 5",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8595,
+      "cost_usd": 0.003276,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q21",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT min_salary, max_salary\nFROM jobs\nWHERE job_title = 'Engineer'\n  AND job_level = 'Senior'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 0.8177,
+      "cost_usd": 0.003202,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q22",
+      "difficulty": "easy",
+      "correct": true,
+      "sql": "SELECT employee_id, first_name, last_name, hire_date\nFROM employees\nWHERE hire_date = (\n    SELECT MAX(hire_date)\n    FROM employees\n    WHERE hire_date <= DATE '2025-12-31'\n)\nORDER BY employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7495,
+      "cost_usd": 0.00444,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q23",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    d.department_name,\n    ROUND(AVG(e.annual_salary), 2) AS avg_annual_salary\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nORDER BY avg_annual_salary DESC",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4781,
+      "cost_usd": 0.004338,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q24",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT COUNT(*) AS active_employees\nFROM employees AS e\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE e.status = 'Active'\n  AND d.location = 'Seattle'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2111,
+      "cost_usd": 0.003752,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q25",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    lt.leave_name,\n    COALESCE(SUM(lr.days_requested), 0) AS leave_days_taken\nFROM leave_types AS lt\nLEFT JOIN leave_requests AS lr\n    ON lr.leave_type_id = lt.leave_type_id\n    AND lr.status = 'Approved'\nGROUP BY lt.leave_type_id, lt.leave_name\nORDER BY leave_days_taken DESC, lt.leave_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7495,
+      "cost_usd": 0.004692,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q26",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT employee_id, annual_salary\nFROM employees\nWHERE status = 'Active'\nORDER BY annual_salary DESC, employee_id\nLIMIT 5",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3128,
+      "cost_usd": 0.00386,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q27",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    pay_month,\n    SUM(base_pay + overtime_pay) AS gross_pay\nFROM payroll\nWHERE pay_month >= DATE '2025-01-01'\n  AND pay_month < DATE '2026-01-01'\nGROUP BY pay_month\nORDER BY pay_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.1431,
+      "cost_usd": 0.003848,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q28",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT COALESCE(SUM(p.overtime_pay), 0) AS total_overtime_pay\nFROM payroll AS p\nJOIN employees AS e\n    ON p.employee_id = e.employee_id\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE d.department_name = 'Operations'\n  AND p.pay_month >= DATE '2025-01-01'\n  AND p.pay_month < DATE '2026-01-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.7759,
+      "cost_usd": 0.004756,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q29",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    j.job_level,\n    ROUND(AVG(pr.rating), 2) AS avg_rating\nFROM performance_reviews AS pr\nJOIN employees AS e ON pr.employee_id = e.employee_id\nJOIN jobs AS j ON e.job_id = j.job_id\nWHERE pr.review_year = 2025\nGROUP BY j.job_level\nORDER BY CASE j.job_level WHEN 'Junior' THEN 1 WHEN 'Mid' THEN 2 WHEN 'Senior' THEN 3 END",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.8987,
+      "cost_usd": 0.00536,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q30",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    e.employee_id,\n    COUNT(*) AS late_count\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nJOIN attendance AS a\n    ON a.employee_id = e.employee_id\nWHERE d.department_name = 'Legal'\n  AND e.status = 'Active'\n  AND a.status = 'Late'\n  AND a.work_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\nGROUP BY e.employee_id\nORDER BY late_count DESC, e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.8536,
+      "cost_usd": 0.004962,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q31",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT AVG(closed_date - opened_date) AS avg_time_to_fill_days\nFROM job_openings\nWHERE status = 'Filled'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.0841,
+      "cost_usd": 0.003642,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q32",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT d.department_id, d.department_name, COUNT(*) AS active_employees\nFROM employees AS e\nJOIN departments AS d ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nHAVING COUNT(*) > 40\nORDER BY active_employees DESC, d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3479,
+      "cost_usd": 0.004176,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q33",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    manager_id,\n    COUNT(*) AS direct_reports\nFROM employees\nWHERE status = 'Active'\n  AND manager_id IS NOT NULL\nGROUP BY manager_id\nORDER BY direct_reports DESC, manager_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3664,
+      "cost_usd": 0.004066,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q34",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    q.quarter,\n    COUNT(e.employee_id) AS employees_left\nFROM (VALUES (1), (2), (3), (4)) AS q(quarter)\nLEFT JOIN employees AS e\n    ON QUARTER(e.termination_date) = q.quarter\n    AND e.termination_date >= DATE '2025-01-01'\n    AND e.termination_date < DATE '2026-01-01'\nGROUP BY q.quarter\nORDER BY q.quarter",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.4603,
+      "cost_usd": 0.005822,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q35",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT\n    o.opening_id,\n    COUNT(a.application_id) AS application_count\nFROM job_openings AS o\nJOIN departments AS d\n    ON o.department_id = d.department_id\nLEFT JOIN applications AS a\n    ON a.opening_id = o.opening_id\nWHERE d.department_name = 'Sales'\nGROUP BY o.opening_id\nORDER BY o.opening_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4323,
+      "cost_usd": 0.004544,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q36",
+      "difficulty": "medium",
+      "correct": true,
+      "sql": "SELECT SUM(a.hours_worked) AS total_hours_worked\nFROM attendance a\nJOIN employees e ON a.employee_id = e.employee_id\nJOIN departments d ON e.department_id = d.department_id\nWHERE d.department_name = 'Finance'\n  AND a.work_date >= DATE '2025-06-01'\n  AND a.work_date < DATE '2025-07-01'",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3972,
+      "cost_usd": 0.004192,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q37",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    CAST(date_trunc('month', work_date) AS DATE) AS month_start,\n    100.0 * COUNT(*) FILTER (WHERE status = 'Remote') / COUNT(*) AS remote_share_pct\nFROM attendance\nWHERE work_date >= DATE '2025-01-01'\n  AND work_date < DATE '2026-01-01'\nGROUP BY month_start\nORDER BY month_start",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.4013,
+      "cost_usd": 0.004222,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q38",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT employee_id\nFROM (\n    SELECT\n        employee_id,\n        annual_salary,\n        AVG(annual_salary) OVER (PARTITION BY department_id) AS dept_avg_salary\n    FROM employees\n    WHERE status = 'Active'\n) AS active_employees\nWHERE annual_salary > dept_avg_salary\nORDER BY employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2303,
+      "cost_usd": 0.004008,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q39",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT r25.employee_id\nFROM performance_reviews AS r24\nJOIN performance_reviews AS r25\n  ON r25.employee_id = r24.employee_id\nWHERE r24.review_year = 2024\n  AND r25.review_year = 2025\n  AND r25.rating > r24.rating\nORDER BY r25.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.2397,
+      "cost_usd": 0.003956,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q40",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_name,\n    ROUND(\n        100.0 * COUNT(e.employee_id) FILTER (\n            WHERE e.termination_date BETWEEN DATE '2025-01-01' AND DATE '2025-12-31'\n        ) / NULLIF(COUNT(e.employee_id), 0),\n        2\n    ) AS attrition_rate_pct\nFROM departments AS d\nLEFT JOIN employees AS e\n    ON e.department_id = d.department_id\n    AND e.hire_date <= DATE '2025-12-31'\n    AND (e.termination_date IS NULL OR e.termination_date >= DATE '2025-01-01')\nGROUP BY d.department_id, d.department_name\nORDER BY attrition_rate_pct DESC NULLS LAST, d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.6017,
+      "cost_usd": 0.006424,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q41",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    source,\n    ROUND(100.0 * COUNT(*) FILTER (WHERE stage = 'Hired') / COUNT(*), 2) AS hire_rate_pct\nFROM applications\nGROUP BY source\nORDER BY hire_rate_pct DESC, source",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3838,
+      "cost_usd": 0.004226,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q42",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "WITH monthly AS (\n    SELECT\n        pay_month,\n        SUM(base_pay + overtime_pay) AS gross_pay\n    FROM payroll\n    WHERE pay_month >= DATE '2025-01-01'\n      AND pay_month < DATE '2026-01-01'\n    GROUP BY pay_month\n)\nSELECT\n    pay_month,\n    gross_pay - LAG(gross_pay) OVER (ORDER BY pay_month) AS change_from_previous_month\nFROM monthly\nORDER BY pay_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.0147,
+      "cost_usd": 0.005306,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q43",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_id,\n    d.department_name,\n    d.annual_budget,\n    SUM(p.base_pay + p.overtime_pay) AS gross_pay,\n    ROUND(100.0 * SUM(p.base_pay + p.overtime_pay) / NULLIF(d.annual_budget, 0), 2) AS pct_of_budget\nFROM departments AS d\nJOIN employees AS e\n    ON e.department_id = d.department_id\nJOIN payroll AS p\n    ON p.employee_id = e.employee_id\nWHERE p.pay_month >= DATE '2025-01-01'\n  AND p.pay_month < DATE '2026-01-01'\nGROUP BY\n    d.department_id,\n    d.department_name,\n    d.annual_budget\nHAVING SUM(p.base_pay + p.overtime_pay) > 0.8 * d.annual_budget\nORDER BY pct_of_budget DESC",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.4013,
+      "cost_usd": 0.006536,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q44",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT e.employee_id\nFROM employees AS e\nJOIN leave_requests AS lr\n  ON lr.employee_id = e.employee_id\nJOIN leave_types AS lt\n  ON lt.leave_type_id = lr.leave_type_id\nWHERE e.status = 'Active'\n  AND lt.leave_name = 'Annual'\n  AND lr.status = 'Approved'\n  AND lr.start_date >= DATE '2025-01-01'\n  AND lr.start_date < DATE '2026-01-01'\nGROUP BY e.employee_id, lt.days_allowed\nHAVING SUM(lr.days_requested) > lt.days_allowed\nORDER BY e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.0001,
+      "cost_usd": 0.005782,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q45",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    d.department_name,\n    MEDIAN((DATE '2025-12-31' - e.hire_date) / 365.25) AS median_tenure_years\nFROM employees AS e\nJOIN departments AS d\n    ON e.department_id = d.department_id\nWHERE e.status = 'Active'\nGROUP BY d.department_id, d.department_name\nORDER BY d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.8143,
+      "cost_usd": 0.004988,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q46",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT e.employee_id\nFROM employees AS e\nJOIN jobs AS j\n  ON e.job_id = j.job_id\nJOIN performance_reviews AS pr\n  ON pr.employee_id = e.employee_id\nWHERE e.status = 'Active'\n  AND pr.review_year = 2025\n  AND pr.rating >= 4\n  AND e.annual_salary < (j.min_salary + j.max_salary) / 2\nORDER BY e.employee_id",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.6137,
+      "cost_usd": 0.00466,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q47",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "WITH counts AS (\n    SELECT\n        d.department_id,\n        d.department_name,\n        lt.leave_name,\n        COUNT(*) AS approved_requests\n    FROM leave_requests lr\n    JOIN employees e ON lr.employee_id = e.employee_id\n    JOIN departments d ON e.department_id = d.department_id\n    JOIN leave_types lt ON lr.leave_type_id = lt.leave_type_id\n    WHERE lr.status = 'Approved'\n    GROUP BY d.department_id, d.department_name, lt.leave_name\n)\nSELECT department_name, leave_name\nFROM counts\nQUALIFY RANK() OVER (PARTITION BY department_id ORDER BY approved_requests DESC) <= 2\nORDER BY department_name, approved_requests DESC, leave_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 2.4446,
+      "cost_usd": 0.00638,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q48",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT d.department_id, d.department_name\nFROM departments AS d\nWHERE NOT EXISTS (\n    SELECT 1\n    FROM job_openings AS o\n    WHERE o.department_id = d.department_id\n      AND o.status = 'Open'\n)\nORDER BY d.department_name",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.3347,
+      "cost_usd": 0.004002,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q49",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    CAST(date_trunc('month', hire_date) AS DATE) AS hire_month,\n    SUM(COUNT(*)) OVER (ORDER BY CAST(date_trunc('month', hire_date) AS DATE)) AS running_total_hires\nFROM employees\nWHERE hire_date >= DATE '2024-01-01'\n  AND hire_date < DATE '2025-01-01'\nGROUP BY hire_month\nORDER BY hire_month",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5888,
+      "cost_usd": 0.00464,
+      "models": [
+        "large"
+      ]
+    },
+    {
+      "run": 3,
+      "id": "q50",
+      "difficulty": "hard",
+      "correct": true,
+      "sql": "SELECT\n    AVG(e.annual_salary) FILTER (WHERE pr.rating IN (4, 5))\n    - AVG(e.annual_salary) FILTER (WHERE pr.rating IN (1, 2)) AS salary_difference_high_minus_low\nFROM employees AS e\nJOIN performance_reviews AS pr\n    ON pr.employee_id = e.employee_id\nWHERE e.status = 'Active'\n  AND pr.review_year = 2025",
+      "error": null,
+      "attempts": 1,
+      "seconds": 1.5333,
+      "cost_usd": 0.004656,
+      "models": [
+        "large"
+      ]
+    }
+  ]
+}

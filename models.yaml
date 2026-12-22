@@ -5,8 +5,8 @@ models:
     base_url_env: LARGE_BASE_URL
     api_key_env: LARGE_API_KEY
     model_env: LARGE_MODEL
-    usd_per_million_input: null
-    usd_per_million_output: null
+    usd_per_million_input: 2
+    usd_per_million_output: 10
     request: {}                # Some reasoning models reject temperature, so it is not set here
   small:                       # The model you serve with vLLM
     base_url_env: SMALL_BASE_URL
