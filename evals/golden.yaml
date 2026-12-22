@@ -149,7 +149,7 @@
 - id: q27
   split: test
   difficulty: medium
-  question: What was the gross payroll for each month of 2025, in date order?
+  question: What was the gross payroll for each month of 2025, in date order? Return the first day of the month.
   sql: SELECT pay_month, SUM(base_pay + overtime_pay) FROM payroll WHERE pay_month >= DATE '2025-01-01'
     GROUP BY 1 ORDER BY 1
   ordered: true
@@ -194,7 +194,7 @@
 - id: q34
   split: test
   difficulty: medium
-  question: How many employees left in each quarter of 2025?
+  question: How many employees left in each quarter of 2025? Return the quarter as a number from 1 to 4.
   sql: SELECT EXTRACT(quarter FROM termination_date) AS quarter, COUNT(*) FROM employees WHERE termination_date
     BETWEEN DATE '2025-01-01' AND DATE '2025-12-31' GROUP BY 1
 - id: q35
@@ -250,8 +250,7 @@
 - id: q42
   split: test
   difficulty: hard
-  question: How did gross payroll change from each month to the next in 2025? Return the month and
-    the change from the previous month, in date order, with an empty value for January.
+  question: How did gross payroll change from each month to the next in 2025? Return the first day of the month and the change from the previous month, in date order, with an empty value for January.
   sql: SELECT pay_month, SUM(base_pay + overtime_pay) - LAG(SUM(base_pay + overtime_pay)) OVER (ORDER
     BY pay_month) FROM payroll WHERE pay_month >= DATE '2025-01-01' GROUP BY pay_month ORDER BY pay_month
   ordered: true
