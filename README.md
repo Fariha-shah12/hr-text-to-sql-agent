@@ -28,17 +28,7 @@ flowchart LR
     G --> D[(DuckDB)]
 ```
 
-## Results
 
-Not measured yet. Run the notebook, then paste the table from `results/summary.md` here.
-
-| Setup | Accuracy % (mean ± std) | p95 s | USD per 1K |
-|---|---|---|---|
-| Large LLM | | | |
-| Small, untuned | | | |
-| Small + QLoRA | | | |
-| Small + QLoRA + 4-bit | | | |
-| Router | | | |
 
 ## Quick start
 
